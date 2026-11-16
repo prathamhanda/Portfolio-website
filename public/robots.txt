@@ -33,10 +33,13 @@ Allow: /*.json
 
 # =============================================================================
 # Notes
-# - This is a client-side React SPA: every route falls back to /index.html via
-#   vercel.json, so there is only one canonical URL (https://www.prathamh.com/).
+# - This is a client-side React single-page app. Only "/" is served from
+#   /index.html; every other unknown path returns a real HTTP 404 status
+#   (with a custom 404 page), so Google does not flag them as "Soft 404".
+# - Legacy paths (e.g. /campuscompass/*) and /index.html permanently (301)
+#   redirect to "/", so there is only one canonical URL.
 # - Internal anchor links (#projects, #about, etc.) are not separate URLs and
 #   do not need individual sitemap entries.
 # - If you add blog posts or project detail pages later, add them to sitemap.xml
-#   and list them here under Allow: rules as needed.
+#   and to the rewrites in vercel.json so they resolve to real files.
 # =============================================================================

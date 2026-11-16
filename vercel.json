@@ -1,5 +1,10 @@
 {
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/campuscompass", "destination": "/", "permanent": true },
+    { "source": "/campuscompass/:path*", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/", "destination": "/index.html" }
   ]
 }
