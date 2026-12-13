@@ -34,6 +34,123 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
+    id: "umeed-vr",
+    title: "UMEED-VR",
+    description: "An AI and WebXR platform helping children with special needs practice everyday social situations through personalized videos and calm VR.",
+    fullDescription: "Everyday outings like classrooms, birthday parties, and haircuts can overwhelm many neurodivergent children. UMEED helps families and therapists prepare beforehand with personalized FaceFusion social-story videos and calm, Hindi/Hinglish WebXR scenes of Indian spaces. Built to supplement therapy, the VR experience runs in a phone browser inside affordable Cardboard viewers.",
+    image: "/projects/umeed-cover.png",
+    images: [
+      "/projects/umeed-cover.png",
+      "/projects/umeed-1.jpeg",
+      "/projects/umeed-2.png",
+    ],
+    tags: ["React", "FastAPI", "WebXR", "A-Frame", "FaceFusion"],
+    techStack: ["React 19", "TypeScript", "A-Frame", "Three.js", "FastAPI", "PostgreSQL", "FaceFusion", "Blender"],
+    category: "ai-ml",
+    featured: true,
+    githubUrl: "https://github.com/prathamhanda/Umeed-VR",
+    liveUrl: "https://umeed.prathamh.com",
+    features: [
+      "Personalized FaceFusion social-story videos",
+      "Camera capture and photo upload modal",
+      "5-act Indian Classroom WebXR scene",
+      "Sensory-aware Barbershop WebXR scenario",
+      "Controller-free 1800ms gaze-dwell interaction",
+      "Hinglish and regional neural TTS audio",
+      "JWT auth with Neon PostgreSQL storage",
+      "ATEC check-ins, milestones, and reports"
+    ],
+    challenges: [
+      "Running smooth WebXR scenes on everyday phones without expensive headsets",
+      "Designing calm, predictable rooms free from clutter or sensory overload",
+      "Keeping mobile audio reliable with caching and silent unlock fallbacks",
+      "Deploying FastAPI, FaceFusion, and Postgres entirely on free-tier hosting"
+    ],
+    metrics: [
+      {
+        value: "₹350-1K",
+        label: "Target VR Cost",
+        description: "Runs on phones with basic Cardboard viewers"
+      },
+      {
+        value: "10",
+        label: "Speech Locales",
+        description: "Hinglish, English, and 8 Indian languages"
+      },
+      {
+        value: "1800ms",
+        label: "Gaze Dwell",
+        description: "Controller-free head-directed selection"
+      },
+      {
+        value: "2",
+        label: "VR Scenarios",
+        description: "Classroom and Barbershop simulations"
+      }
+    ],
+    implementation: {
+      approach: "Built around a watch, experience, and reflect loop. Vercel serves the React app, A-Frame WebXR scenes, and TTS function, while FastAPI on Hugging Face Spaces handles auth, Neon PostgreSQL records, and async FaceFusion jobs.",
+      technologies: [
+        {
+          name: "A-Frame & Three.js",
+          reason: "Opens stereoscopic VR right in mobile browsers with no app install or costly headset"
+        },
+        {
+          name: "FaceFusion",
+          reason: "Creates realistic personalized social stories from one consented photo and a template clip"
+        },
+        {
+          name: "FastAPI + PostgreSQL",
+          reason: "Provides fast async APIs, JWT auth, and persistent profiles, stories, and ATEC logs"
+        },
+        {
+          name: "edge-tts",
+          reason: "Delivers natural Hinglish and Indian regional neural voices with Web Speech fallback"
+        }
+      ]
+    },
+    architecture: `Frontend & WebXR (Vercel: umeed.prathamh.com)
+  ├── React 19 + TypeScript Dashboard, Auth, ATEC & Stories UI
+  ├── Standalone WebXR Modules (vr-classroom/, vr-barbershop/)
+  └── Serverless Neural Indian TTS (/api/tts)
+                ↓  HTTPS + JWT Bearer Token
+Backend & AI Pipeline (Hugging Face Spaces + ZeroGPU)
+  ├── FastAPI Auth, Onboarding, CRUD & Report Export APIs
+  ├── Async Video Jobs (Kie.ai Stage 1 → FaceFusion Stage 2)
+  └── Seed Target Videos (bday.mp4, cc.mp4 via Git LFS)
+                ↓
+Managed Database (Neon PostgreSQL)`,
+    documentation: {
+      setup: `# Clone repository
+git clone https://github.com/prathamhanda/Umeed-VR.git
+cd Umeed-VR
+
+# 1. Start Frontend & WebXR
+cd frontend
+npm install
+npm run dev
+
+# 2. Start Backend API (separate terminal)
+cd ../backend
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate | macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn main:app --reload`,
+      usage: `Create an account, set up your child's profile (upload a photo or take one with your camera), and accept consent. From the dashboard, personalize a story video under Stories or open the classroom and barbershop VR scenes under VR Training. You can log ATEC check-ins, view earned milestones, keep care journal notes, and export a PDF or JSON summary.`,
+      api: `POST /api/auth/register & /api/auth/login (JWT Authentication)
+GET  /api/auth/me, /api/auth/export, DELETE /api/auth/account
+CRUD /api/children, /api/stories, /api/vr-sessions, /api/atec, /api/messages
+POST /uploads, /jobs, /jobs/chain, /videos (AI Story & FaceFusion Pipeline)
+POST /api/tts, /api/tts/warm (Neural Indian TTS Synthesis & Pre-warming)`
+    },
+    repoNotes: {
+      capstoneGroup: "CPG-213, Thapar Institute of Engineering and Technology, Patiala",
+      patents: "Two Invention Disclosure Form (IDF) drafts prepared (AI Social-Story System and Multilingual VR System)",
+      note: "Built to supplement professional therapy and special education, not replace clinical care."
+    }
+  },
+  {
     id: "brain-tumor-detector",
     title: "Brain Tumor Detector",
     description: "A 3-stage deep learning pipeline achieving 94.5% accuracy and 97.2% IoU in brain tumor detection and segmentation.",
@@ -366,7 +483,7 @@ npm run dev`,
       "WhatsApp Web JS"
     ],
     category: "ai-ml",
-    featured: true,
+    featured: false,
     githubUrl: "https://github.com/prathamhanda/CareSentryAi",
     liveUrl: "https://cs.prathamh.com",
     features: [
@@ -873,7 +990,7 @@ $ make`,
       "Selenium WebDriver (Java)"
     ],
     category: "web",
-    featured: true,
+    featured: false,
     githubUrl: "https://github.com/prathamhanda/MovieMania",
     liveUrl: "https://moviemania.prathamh.com",
     features: [
